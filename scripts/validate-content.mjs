@@ -26,6 +26,9 @@ const MIN_FAQ = 3;
 // Guides published from this date follow the avcd/3옥타브장인 method in
 // WRITING_GUIDE.md: each must carry real first-hand material and no D.A.P.
 const METHOD_SINCE = "2026-11-12";
+// From this date a guide must teach the coach's own method, taken from coach-notes.ts.
+// Before it, guides drifted into generic theory that sometimes contradicted him.
+const COACH_NOTES_SINCE = "2026-12-03";
 const DESCRIPTION_RANGE = [40, 300];
 
 // Sentences this similar to one in another article count as recycled.
@@ -68,6 +71,7 @@ async function loadSources() {
   const earlier = await importArray(reviewsFile, "EARLIER_REVIEWS");
   const daangn = await importArray(reviewsFile, "DAANGN_REVIEWS");
   const videos = await importArray("src/lib/content/videos.ts", "COACH_VIDEOS");
+  const notes = await importArray("src/lib/content/coach-notes.ts", "COACH_NOTES");
   const squash = (t) => t.replace(/\s+/g, " ").trim();
   return {
     reviews: [...record, ...daangn, ...earlier].map((r) => ({
@@ -75,6 +79,7 @@ async function loadSources() {
       body: squash(r.body),
     })),
     videoIds: new Set(videos.map((v) => v.id)),
+    coachNotes: new Map(notes.map((n) => [n.id, n])),
     squash,
   };
 }
@@ -163,6 +168,21 @@ function validateMaterial(doc, sources, fail) {
   if (JSON.stringify(doc).includes("D.A.P")) fail(`"D.A.P." 표현이 있습니다 — 2026-11-08부터 새 글에 쓰지 않습니다`);
 }
 
+function validateCoachNotes(doc, sources, fail) {
+  const ids = doc.coachNotes ?? [];
+  if (!ids.length && (doc.published ?? "") >= COACH_NOTES_SINCE) {
+    fail(`coachNotes가 비어 있습니다 — coach-notes.ts에서 주제에 맞는 원장 설명을 하나 이상 씁니다`);
+  }
+  const text = bodyText(doc);
+  for (const id of ids) {
+    const note = sources.coachNotes.get(id);
+    if (!note) fail(`coachNotes "${id}"는 coach-notes.ts에 없습니다`);
+    else if (!note.cues.some((cue) => text.includes(cue))) {
+      fail(`coachNotes "${id}"를 적었지만 본문에 원장 표현(${note.cues.join(", ")})이 하나도 없습니다`);
+    }
+  }
+}
+
 function validate(doc, allSlugs, sources, errors, warnings) {
   const id = doc.slug || "(slug 없음)";
   const fail = (m) => errors.push(`${id}: ${m}`);
@@ -228,6 +248,7 @@ function validate(doc, allSlugs, sources, errors, warnings) {
   }
 
   validateMaterial(doc, sources, fail);
+  validateCoachNotes(doc, sources, fail);
 
   for (const rel of doc.related ?? []) {
     if (!allSlugs.has(rel)) fail(`related에 존재하지 않는 slug "${rel}"가 있습니다`);

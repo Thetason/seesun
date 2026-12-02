@@ -49,6 +49,8 @@ export type ContentDoc = {
   faq?: readonly FaqEntry[];
   /** Slugs of related docs — powers hub-and-spoke internal linking. */
   related?: readonly string[];
+  /** IDs from coach-notes.ts whose teaching this guide explains — required since 2026-12-03. */
+  coachNotes?: readonly string[];
   /** External sources cited at the end — grounds the article for E-E-A-T and AI citation. */
   references?: readonly { label: string; url: string }[];
 };
