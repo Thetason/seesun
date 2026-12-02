@@ -47,7 +47,9 @@ export default function GuideHubPage() {
 
         {categories.map((group) => (
           <section key={group.category} className={styles.section}>
-            <h2 className={styles.sectionTitle}>{group.label}</h2>
+            <h2 className={styles.sectionTitle}>
+              <Link href={`${PAGE_PATH}/${group.category}`}>{group.label}</Link>
+            </h2>
             <ul className={styles.checklist}>
               {group.docs.map((doc) => (
                 <li key={doc.slug}>

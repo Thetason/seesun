@@ -55,7 +55,7 @@ export function ContentArticle({ doc }: { doc: ContentDoc }) {
         <nav className={styles.breadcrumb} aria-label="브레드크럼">
           <Link href="/">홈</Link> <span aria-hidden>›</span>{" "}
           <Link href={hubHref}>{hubLabel}</Link> <span aria-hidden>›</span>{" "}
-          {doc.categoryLabel}
+          <Link href={`${hubHref}/${doc.category}`}>{doc.categoryLabel}</Link>
         </nav>
 
         <header className={styles.hero}>
