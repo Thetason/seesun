@@ -79,7 +79,9 @@
     { "slug": "singing-facial-expression", "category": "hobby-singing", "categoryLabel": "취미 노래", "title": "노래 부를 때 표정, 광대를 들면 소리가 달라지는 이유", "keyword": "노래 부를때 표정", "searches": ["노래할때 표정", "노래 부를때 표정", "노래 부르는 표정"], "coachNotes": ["lift-the-cheekbones"] },
     { "slug": "karaoke-practice-routine", "category": "hobby-singing", "categoryLabel": "취미 노래", "title": "노래방에서 노래 연습하는 법, 혼코노 한 시간 쓰는 순서", "keyword": "노래방에서 노래 연습하는법", "searches": ["노래방에서 노래 연습하는법", "코인 노래방 노래 연습", "노래방 노래 연습 세팅", "혼코노 꿀팁"], "coachNotes": ["even-volume-and-tone", "hold-the-mic"] },
     { "slug": "shoulder-tension-singing", "category": "throat-tension", "categoryLabel": "목조임", "title": "노래 부를 때 어깨 힘 빼는 법, 어깨가 올라가는 이유", "keyword": "노래부를때 어깨 힘 빼기", "searches": ["노래 어깨 힘", "노래부를때 어깨 힘 빼기"], "coachNotes": ["back-and-floor", "seventy-percent-volume"] },
-    { "slug": "high-notes-with-age", "category": "high-notes-tension", "categoryLabel": "고음과 목조임", "title": "나이 들면 고음이 안 되는 이유, 힘 대신 써야 할 것", "keyword": "나이 들면 고음", "searches": ["나이 들면 고음"], "coachNotes": ["seventy-percent-volume", "back-and-floor"] }
+    { "slug": "high-notes-with-age", "category": "high-notes-tension", "categoryLabel": "고음과 목조임", "title": "나이 들면 고음이 안 되는 이유, 힘 대신 써야 할 것", "keyword": "나이 들면 고음", "searches": ["나이 들면 고음"], "coachNotes": ["seventy-percent-volume", "back-and-floor"] },
+    { "slug": "singing-sound-position", "category": "vocal-technique", "categoryLabel": "발성 기술", "title": "노래 부를 때 소리 위치, 위만 생각하면 목이 조이는 이유", "keyword": "노래 부를때 소리 위치", "searches": ["노래 소리 위치", "노래 부를때 소리 위치"], "coachNotes": ["keep-the-space-below", "lift-the-cheekbones"] },
+    { "slug": "vocal-recording-tips", "category": "practice", "categoryLabel": "연습 방법", "title": "보컬 녹음 방법, 집에서 녹음하면 소리가 달라지는 이유", "keyword": "보컬 녹음 방법", "searches": ["보컬 녹음 방법", "보컬 녹음", "보컬 녹음 장비"], "coachNotes": ["hold-the-mic", "even-volume-and-tone"] }
   ],
   "parked": [
     { "slug": "bundang-one-on-one-vs-group", "category": "local-bundang", "categoryLabel": "분당 보컬레슨", "title": "분당 1대1 보컬 트레이닝, 그룹수업과 무엇이 다른가", "keyword": "분당 1대1 보컬 트레이닝", "searches": [], "reason": "/bundang-vocal-lesson의 '1:1 보컬레슨이 다른 점'과 같은 검색어" },

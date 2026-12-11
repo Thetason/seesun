@@ -9,12 +9,13 @@ import {
 import { KickoffCtaLink } from "@/components/marketing/KickoffCtaLink";
 import { RelatedGuides } from "@/components/content/RelatedGuides";
 import { ReviewHighlights } from "@/components/content/ReviewHighlights";
+import { PRODUCTS } from "@/lib/site";
 import styles from "@/styles/keyword-landing.module.css";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 
 const PAGE_PATH = "/vocal-correction";
 
-const PAGE_TITLE = "발성교정 · 목조임 · 호흡 훈련 — 분당 1:1 보컬 트레이닝";
+const PAGE_TITLE = "발성교정 레슨 — 목조임·호흡·삑사리, 분당 1:1 비용과 과정";
 const PAGE_DESCRIPTION =
   "고음에서 목이 조이고 숨이 먼저 떨어진다면, 목에 힘을 빼려고 애쓰기보다 원래 힘이 들어가야 할 곳을 써야 해요. 잘 당기고 깊은 발음으로 넣는 법을 성남시 분당구에서 1:1로 잡아 드려요.";
 
@@ -33,6 +34,8 @@ export const metadata = buildMetadata({
     "삑사리",
     "발성 훈련",
     "분당 보컬 트레이닝",
+    "발성교정 비용",
+    "발성교정 레슨",
   ],
 });
 
@@ -82,6 +85,55 @@ const METHOD_STEPS = [
   },
 ];
 
+const COACH_CUES = [
+  {
+    label: "TRIGGER",
+    title: "배가 먼저, 소리는 그다음",
+    desc: "물총은 방아쇠를 당겨야 물이 나가요. 노래에서는 배가 방아쇠예요. 배를 먼저 당기지 않고 소리부터 내면 목이 그 일을 대신 떠맡아요.",
+    href: "/guide/breathing/singing-diaphragm-breathing",
+    linkLabel: "노래 복식호흡, 배를 먼저 당기는 법",
+  },
+  {
+    label: "70%",
+    title: "낼 수 있는 소리의 70%만",
+    desc: "고음 구간을 특별 대우하지 않아요. 어렵다고 여기는 순간 몸이 과하게 힘을 주거든요. 볼륨은 낼 수 있는 소리의 70%만 쓴다고 생각해요.",
+    href: "/guide/high-notes-tension/pain-free-high-notes",
+    linkLabel: "목 안 아프게 고음 내는 연습",
+  },
+  {
+    label: "TOP-DOWN",
+    title: "높은 음에서 시작해 내려오기",
+    desc: "아래에서 올라가는 스케일은 중간에서 걸리기 쉬워요. 가장 높은 음에서 시작해 그 감각을 유지한 채 내려오면, 막히던 자리를 위에서 지나가게 돼요.",
+    href: "/guide/high-notes-tension/high-notes-throat-tension",
+    linkLabel: "고음 목조임 푸는 법",
+  },
+];
+
+const SELF_CHECKS = [
+  {
+    text: "입꼬리 아래에 손가락을 대고 막히는 소절을 불러 보세요. 턱이 손가락을 밖으로 밀어내면 그 자리에서 턱에 힘이 들어가고 있는 거예요.",
+    href: "/guide/vocal-technique/forward-placement",
+    linkLabel: "턱 힘 확인하는 법",
+  },
+  {
+    text: "휴대폰으로 한 곡을 녹음해서 볼륨과 톤이 처음부터 끝까지 일정한지 들어 보세요. 후렴만 갑자기 세지거나 톤이 바뀐다면, 목이 빨리 지치는 이유가 거기 있을 가능성이 커요.",
+    href: "/guide/practice/record-and-review-singing",
+    linkLabel: "녹음해서 듣는 법",
+  },
+  {
+    text: "'우' 소리로 낮은 음에서 높은 음까지 사이렌처럼 올라가며 녹음해 보세요. 소리가 갑자기 얇아지거나 걸리는 음이 늘 같다면, 그 높이가 교정을 시작할 자리예요.",
+    href: "/guide/high-notes-tension/high-notes-throat-tension",
+    linkLabel: "조임이 시작되는 음 찾기",
+  },
+];
+
+const SIGNATURE = PRODUCTS.find((product) => product.id === "signature");
+const DAILY = PRODUCTS.find((product) => product.id === "daily");
+
+function formatPrice(value: number) {
+  return `${value.toLocaleString("ko-KR")}원`;
+}
+
 const FAQ = [
   {
     q: "발성교정은 보통 얼마나 걸리나요?",
@@ -94,6 +146,14 @@ const FAQ = [
   {
     q: "성대에 결절이나 통증이 있어도 받을 수 있나요?",
     a: "통증이 있거나 진단이 필요한 상태라면 먼저 이비인후과 진료를 받아 보시길 권해요. 시선뮤직은 의료 기관이 아니고, 소리를 쓰는 방법을 다루는 곳이에요. 치료가 끝난 뒤 다시 무너지지 않는 사용법을 만드는 단계에서 함께하는 게 순서예요.",
+  },
+  {
+    q: "발성교정 비용은 얼마인가요?",
+    a: `주 1회 50분 1:1 레슨은 월 ${SIGNATURE ? formatPrice(SIGNATURE.price) : ""}이고, 매일 혼자 하는 루틴에 주 1회 코치 피드백을 받는 데일리는 월 ${DAILY ? formatPrice(DAILY.price) : ""}부터예요. 모든 금액은 VAT 포함이고, 어떤 구성이 맞는지는 30분 무료 상담에서 소리를 들어 본 뒤 같이 정해요.`,
+  },
+  {
+    q: "레슨 없이 혼자서도 발성교정이 되나요?",
+    a: "방향을 알면 혼자서도 꽤 바뀌어요. 다만 소리를 내는 동안에는 내 소리가 어떻게 들리는지, 어디에 힘이 들어가는지 스스로 알아차리기 어려워요. 혼자 연습하신다면 녹음을 꼭 남기고, 막히는 지점이 몇 주째 같다면 그때 소리를 들려주세요.",
   },
   {
     q: "지금 상태를 먼저 확인해 볼 방법이 있나요?",
@@ -181,6 +241,50 @@ export default function VocalCorrectionPage() {
         </section>
 
         <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>
+            발성교정 수업에서 자주 하는 말 세 가지
+          </h2>
+          <p className={styles.sectionBody}>
+            수업에서는 어려운 용어보다 몸이 바로 알아듣는 말로 설명해요. 발성교정을 받으러 오신
+            분들이 첫 달에 가장 많이 듣게 되는 세 가지예요.
+          </p>
+          <div className={styles.grid}>
+            {COACH_CUES.map((cue) => (
+              <div key={cue.label} className={styles.card}>
+                <span className={styles.cardLabel}>{cue.label}</span>
+                <h3 className={styles.cardTitle}>{cue.title}</h3>
+                <p className={styles.cardDesc}>
+                  {cue.desc}{" "}
+                  <Link className={styles.inlineLink} href={cue.href}>
+                    {cue.linkLabel}
+                  </Link>
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>
+            상담 전에 혼자 해 보는 발성 점검
+          </h2>
+          <p className={styles.sectionBody}>
+            교정을 시작하기 전에 내 소리가 어디서 막히는지 대략 알고 오시면, 상담에서 훨씬 빨리
+            방향을 잡을 수 있어요. 녹음한 파일은 상담 때 그대로 들려주셔도 좋아요.
+          </p>
+          <ol className={styles.checklist}>
+            {SELF_CHECKS.map((item) => (
+              <li key={item.href + item.linkLabel}>
+                {item.text}{" "}
+                <Link className={styles.inlineLink} href={item.href}>
+                  {item.linkLabel}
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className={styles.section}>
           <h2 className={styles.sectionTitle}>교정은 이렇게 이어져요</h2>
           <ul className={styles.checklist}>
             <li>
@@ -209,6 +313,32 @@ export default function VocalCorrectionPage() {
               가 있어요.
             </li>
           </ul>
+        </section>
+
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>발성교정 비용</h2>
+          <p className={styles.sectionBody}>
+            {SIGNATURE
+              ? `주 1회 50분 1:1 레슨은 월 ${formatPrice(SIGNATURE.price)}${
+                  SIGNATURE.commitPrice && SIGNATURE.commitMonths
+                    ? `, ${SIGNATURE.commitMonths}개월 정기결제를 고르시면 월 ${formatPrice(SIGNATURE.commitPrice)}`
+                    : ""
+                }이에요. `
+              : ""}
+            {DAILY
+              ? `레슨 사이 매일 루틴과 주 1회 코치 피드백을 받는 데일리는 월 ${formatPrice(DAILY.price)}부터예요. `
+              : ""}
+            모든 금액은 VAT 포함이에요. 발성교정 비용을 비교하실 때는 한 달 금액만 보지 마시고, 한 번
+            수업이 몇 분인지, 그 시간이 온전히 내 소리에 쓰이는 1:1인지, 수업 사이 연습을 누가 봐
+            주는지를 같이 보세요.{" "}
+            <Link
+              className={styles.inlineLink}
+              href="/guide/local-bundang/bundang-vocal-lesson-cost"
+            >
+              보컬레슨 비용을 비교하는 법
+            </Link>
+            에 기준을 자세히 정리했어요.
+          </p>
         </section>
 
         <section className={styles.section}>

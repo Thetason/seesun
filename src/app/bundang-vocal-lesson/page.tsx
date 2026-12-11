@@ -95,6 +95,30 @@ const STEPS = [
   },
 ];
 
+const LESSON_MOMENTS = [
+  {
+    label: "TRACK",
+    title: "발음이 바뀌면 소리 길이 바뀌어요",
+    desc: "원장은 소리를 기차, 혀를 선로를 바꾸는 장치에 빗대요. 같은 숨으로 불러도 혀가 길을 어디로 여느냐에 따라 소리가 가는 곳이 달라져서, 첫 수업은 대개 발음 하나를 바꾸는 데서 시작해요.",
+    href: "/guide/vocal-technique/forward-placement",
+    linkLabel: "깊은 발음으로 소리 보내는 법",
+  },
+  {
+    label: "FIRST NOTE",
+    title: "첫소리는 위에서 통 떨어뜨려요",
+    desc: "첫 소절을 아래에서 끌어올리면 노래가 시작부터 무거워져요. 그 음이 가장 높은 곳에서 공이 통, 사과가 통 떨어지듯 낸다고 생각하면 첫음이 가볍게 자리를 잡아요.",
+    href: "/guide/pitch-rhythm/first-note-pitch",
+    linkLabel: "노래 첫음 잡는 법",
+  },
+  {
+    label: "RECORD",
+    title: "볼륨과 톤을 끝까지 일정하게",
+    desc: "레슨 끝에 남기는 녹음에서는 잘 부른 소절보다, 처음부터 끝까지 볼륨과 톤이 일정한지를 먼저 들어요. 후렴만 세지는 습관이 목을 가장 빨리 지치게 하거든요.",
+    href: "/guide/practice/record-and-review-singing",
+    linkLabel: "노래 녹음해서 듣는 법",
+  },
+];
+
 const FAQ = [
   {
     q: "음치·박치도 분당 보컬레슨을 받을 수 있나요?",
@@ -123,6 +147,10 @@ const FAQ = [
   {
     q: "얼마나 다녀야 달라지나요?",
     a: "사람마다 달라요. 첫 수업에서 소리가 바뀌는 걸 느끼는 분은 많지만, 그 감각이 신경 쓰지 않아도 나오려면 반복이 필요해요. 그래서 수업 사이 연습 방법과 기록을 같이 챙기고, 달라진 건 녹음으로 비교해서 확인해요.",
+  },
+  {
+    q: "첫 상담 전에 준비해 가면 좋은 게 있나요?",
+    a: "평소 자주 부르는 곡에서 가장 막히는 소절을 휴대폰으로 30초쯤 녹음해 오시면 좋아요. 그 소절이 어디서 걸리는지, 매번 같은 자리인지 적어 오시면 상담에서 원인을 훨씬 빨리 짚을 수 있어요. 준비 없이 오셔도 상담에서 직접 소리를 내 보시게 해요.",
   },
   {
     q: "상담은 어떻게 신청하나요?",
@@ -253,6 +281,30 @@ export default function BundangVocalLessonPage() {
               </li>
             ))}
           </ol>
+        </section>
+
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>
+            분당 보컬레슨 첫 달, 수업에서 실제로 하는 것
+          </h2>
+          <p className={styles.sectionBody}>
+            시선뮤직의 레슨은 원장이 유튜브에서 설명하는 방법 그대로 진행돼요. 첫 달에 수업에서
+            가장 자주 하게 되는 세 가지를 옮겨 왔어요.
+          </p>
+          <div className={styles.grid}>
+            {LESSON_MOMENTS.map((item) => (
+              <div key={item.label} className={styles.card}>
+                <span className={styles.cardLabel}>{item.label}</span>
+                <h3 className={styles.cardTitle}>{item.title}</h3>
+                <p className={styles.cardDesc}>
+                  {item.desc}{" "}
+                  <Link className={styles.inlineLink} href={item.href}>
+                    {item.linkLabel}
+                  </Link>
+                </p>
+              </div>
+            ))}
+          </div>
         </section>
 
         <section className={styles.section}>
