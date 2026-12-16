@@ -1,5 +1,6 @@
 "use client";
 
+import { KAKAO_CHAT_URL } from "@/lib/site";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -10,7 +11,6 @@ import {
 import { ANALYTICS_EVENT_TYPES } from "@/lib/site-analytics";
 import { sendAnalyticsEvent } from "@/lib/site-analytics-client";
 
-const KAKAO_CHAT_URL = "http://pf.kakao.com/_dLEUn/chat";
 
 const questionSteps = [
   {

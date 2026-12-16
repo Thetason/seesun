@@ -8,8 +8,8 @@ const SMARTPLACE_FALLBACK_URL = "https://map.naver.com/p/search/시선뮤직";
 
 export const SMARTPLACE_URL = SMARTPLACE_BOOKING_URL || SMARTPLACE_FALLBACK_URL;
 
-// Paste the KakaoTalk channel add-friend URL here once ready (e.g. "https://pf.kakao.com/_abc123")
-export const KAKAO_CHANNEL_URL = "";
+// KakaoTalk channel 1:1 chat — same link as the YouTube pinned comments used to carry.
+export const KAKAO_CHAT_URL = "https://pf.kakao.com/_dLEUn/chat";
 
 export const KICKOFF_CTA_LABEL = "무료 상담 30분 예약";
 

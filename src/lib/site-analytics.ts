@@ -11,6 +11,8 @@ export const ANALYTICS_EVENT_TYPES = {
     sessionStart: "session_start",
     // Once per session when the visit came from a /go/<videoId> link; label = YouTube video ID.
     videoLanding: "video_landing",
+    // Optional one-tap "how did you find us" answer on the home consult block; label = answer.
+    heardFrom: "heard_from",
 } as const;
 
 const YOUTUBE_VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
@@ -165,6 +167,10 @@ export type SiteAnalyticsSummary = {
         sessions: number;
         kickoffClicks: number;
         kakaoClicks: number;
+    }>;
+    heardFrom: Array<{
+        answer: string;
+        count: number;
     }>;
     topPages: Array<{
         path: string;
@@ -329,6 +335,17 @@ export function buildSiteAnalyticsSummary(
         .map(([videoId, stat]) => ({ videoId, ...stat }))
         .sort((left, right) => right.sessions - left.sessions || right.kickoffClicks - left.kickoffClicks);
 
+    const heardFrom = Array.from(
+        events.reduce((map, event) => {
+            if (event.eventType === ANALYTICS_EVENT_TYPES.heardFrom && event.label) {
+                map.set(event.label, (map.get(event.label) || 0) + 1);
+            }
+            return map;
+        }, new Map<string, number>())
+    )
+        .map(([answer, count]) => ({ answer, count }))
+        .sort((left, right) => right.count - left.count);
+
     const sessionChannels = Array.from(channelBySession.values());
 
     const todayPageViews = pageViews.filter((event) => getDateKeyKst(event.createdAt) === todayDateKey);
@@ -405,6 +422,7 @@ export function buildSiteAnalyticsSummary(
         channels,
         kickoffSources,
         videos,
+        heardFrom,
         topPages,
         dailyBreakdown,
     };

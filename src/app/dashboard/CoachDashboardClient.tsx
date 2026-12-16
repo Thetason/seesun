@@ -3608,6 +3608,20 @@ export default function CoachDashboardClient({
                                         ))
                                     )}
                                 </div>
+                                <div style={{ marginTop: "1rem", paddingTop: "1rem", borderTop: "1px solid rgba(0,0,0,0.06)" }}>
+                                    <div style={{ fontSize: "0.85rem", fontWeight: 800, color: "#1d1d1f", marginBottom: "8px" }}>어디서 알게 됐나 (홈 상담 칸 응답)</div>
+                                    {analyticsSummary.heardFrom.length === 0 ? (
+                                        <div style={{ fontSize: "0.84rem", color: "#86868b" }}>최근 7일간 응답이 없습니다.</div>
+                                    ) : (
+                                        <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                                            {analyticsSummary.heardFrom.map((item) => (
+                                                <span key={item.answer} style={{ fontSize: "0.76rem", color: "#1d1d1f", fontWeight: 700, background: "#f5f5f7", padding: "6px 10px", borderRadius: "999px" }}>
+                                                    {item.answer} {item.count}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
                             </section>
 
                             <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.1fr) minmax(320px, 0.9fr)", gap: "1.5rem" }}>

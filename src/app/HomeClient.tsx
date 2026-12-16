@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { trackKickoff } from "@/lib/kickoff";
+import { useState, type ReactNode } from "react";
+import { trackHeardFrom, trackKakao, trackKickoff } from "@/lib/kickoff";
 import {
   COMPRESSION15_URL,
+  KAKAO_CHAT_URL,
   PRODUCTS,
   RECORD_REVIEWS_URL,
   SMARTPLACE_URL,
@@ -62,6 +63,44 @@ function BookingLink({ source, className, children }: { source: string; classNam
   );
 }
 
+function KakaoLink({ source, className, children }: { source: string; className: string; children: ReactNode }) {
+  return (
+    <a href={KAKAO_CHAT_URL} target="_blank" rel="noopener noreferrer" className={className} onClick={() => trackKakao(source)}>
+      {children}
+    </a>
+  );
+}
+
+const HEARD_FROM = ["유튜브 세타쓴", "네이버 검색", "지인 소개", "인스타·블로그", "기타"] as const;
+
+function HeardFrom() {
+  const [picked, setPicked] = useState<string | null>(null);
+
+  if (picked) {
+    return <p className={s.heardThanks}>알려 주셔서 고마워요.</p>;
+  }
+
+  return (
+    <div className={s.heard}>
+      <p>혹시 저를 어디서 알게 되셨어요?</p>
+      <div className={s.heardChips}>
+        {HEARD_FROM.map((answer) => (
+          <button
+            key={answer}
+            type="button"
+            onClick={() => {
+              trackHeardFrom(answer);
+              setPicked(answer);
+            }}
+          >
+            {answer}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function LoopVideo({ name }: { name: string }) {
   return (
     <video
@@ -106,7 +145,7 @@ export default function HomeClient() {
               </p>
               <div className={s.ctas}>
                 <BookingLink source="home_hero" className={orange}>무료 상담 30분 예약</BookingLink>
-                <a className={khaki} href="#programs">수업 고르기 ↓</a>
+                <KakaoLink source="home_hero" className={khaki}>카톡으로 먼저 물어보기</KakaoLink>
               </div>
               <div className={s.promise}>
                 <p className={s.promiseLine}>
@@ -354,6 +393,30 @@ export default function HomeClient() {
           </div>
         </section>
 
+        <section className={`${s.section} ${s.tint}`} id="consult">
+          <div className={s.wrap}>
+            <p className={s.kicker}>상담</p>
+            <h2 className={s.h2}>
+              편한 쪽으로
+              <br />
+              <span className={s.khakiWord}>먼저 말 걸어 주세요.</span>
+            </h2>
+            <div className={s.consultGrid}>
+              <div className={s.consultCard}>
+                <b>카톡으로 먼저 물어보기</b>
+                <p>수업 방식, 시간, 가격처럼 궁금한 게 있으면 카톡으로 편하게 물어보세요.</p>
+                <KakaoLink source="home_consult" className={khaki}>카톡 상담 열기</KakaoLink>
+              </div>
+              <div className={s.consultCard}>
+                <b>무료 상담 30분 예약</b>
+                <p>스튜디오에서 제가 직접 소리를 듣고, 지금 어디서 막히는지와 맞는 수업을 말씀드려요.</p>
+                <BookingLink source="home_consult" className={orange}>무료 상담 30분 예약</BookingLink>
+              </div>
+            </div>
+            <HeardFrom />
+          </div>
+        </section>
+
         <section className={`${s.section} ${s.faq}`}>
           <div className={`${s.wrap} ${s.faqLayout}`}>
             <div className={s.faqHead}>
@@ -406,6 +469,7 @@ export default function HomeClient() {
           <br />
           <b>무료 상담 30분</b>
         </span>
+        <KakaoLink source="sticky" className={`${s.btn} ${s.btnGhost}`}>카톡</KakaoLink>
         <BookingLink source="sticky" className={orange}>예약하기</BookingLink>
       </div>
     </div>

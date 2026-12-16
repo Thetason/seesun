@@ -11,6 +11,20 @@ export function trackKickoff(source: string) {
     );
 }
 
+export function trackKakao(source: string) {
+    sendAnalyticsEvent(
+        { eventType: ANALYTICS_EVENT_TYPES.kakaoChatClick, path: window.location.pathname, label: source },
+        { useBeacon: true }
+    );
+}
+
+export function trackHeardFrom(answer: string) {
+    sendAnalyticsEvent(
+        { eventType: ANALYTICS_EVENT_TYPES.heardFrom, path: window.location.pathname, label: answer },
+        { useBeacon: true }
+    );
+}
+
 export function openKickoff(source: string) {
     trackKickoff(source);
     window.open(SMARTPLACE_URL, "_blank", "noopener,noreferrer");
