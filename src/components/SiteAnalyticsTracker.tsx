@@ -7,6 +7,7 @@ import {
     classifyTrafficChannel,
     isTrackableAnalyticsPath,
     normalizeAnalyticsPath,
+    videoIdFromSearch,
 } from "@/lib/site-analytics";
 import { sendAnalyticsEvent } from "@/lib/site-analytics-client";
 
@@ -20,6 +21,8 @@ function recordSessionChannel(path: string) {
         window.sessionStorage.setItem(SESSION_CHANNEL_KEY, channel ?? "internal");
         if (!channel) return;
         sendAnalyticsEvent({ eventType: ANALYTICS_EVENT_TYPES.sessionStart, path, label: channel });
+        const videoId = videoIdFromSearch(window.location.search);
+        if (videoId) sendAnalyticsEvent({ eventType: ANALYTICS_EVENT_TYPES.videoLanding, path, label: videoId });
     } catch {
         // Storage can be blocked; skipping attribution is better than breaking the page.
     }

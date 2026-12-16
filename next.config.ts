@@ -5,6 +5,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        // Per-video links for YouTube descriptions and pinned comments
+        source: "/go/:videoId([A-Za-z0-9_-]{11})",
+        destination: "/?utm_source=youtube&utm_medium=video&utm_campaign=:videoId",
+        permanent: false,
+      },
+      {
         source: "/분당보컬레슨",
         destination: "/bundang-vocal-lesson",
         permanent: true,

@@ -3576,6 +3576,40 @@ export default function CoachDashboardClient({
                                 </section>
                             </div>
 
+                            <section style={{ background: "#fff", borderRadius: "24px", padding: "1.5rem", border: "1px solid rgba(0,0,0,0.05)", boxShadow: "0 4px 20px rgba(0,0,0,0.02)" }}>
+                                <div style={{ fontSize: "0.76rem", fontWeight: 800, color: "#FF3B30", marginBottom: "6px", letterSpacing: "0.06em" }}>YOUTUBE</div>
+                                <h3 style={{ fontSize: "1.2rem", fontWeight: 900, color: "#1d1d1f", marginBottom: "4px" }}>어느 영상에서 왔나</h3>
+                                <p style={{ fontSize: "0.85rem", color: "#6e6e73", lineHeight: 1.55, marginBottom: "1rem" }}>
+                                    영상 설명란·고정댓글의 seesunmusic.com/go/영상ID 링크로 들어온 방문과, 그 방문에서 나온 상담 예약·카톡 클릭입니다. 영상 이름을 누르면 해당 영상이 열립니다.
+                                </p>
+                                <div style={{ display: "grid", gap: "8px" }}>
+                                    {analyticsSummary.videos.length === 0 ? (
+                                        <div style={{ padding: "14px", borderRadius: "16px", background: "#f5f5f7", color: "#86868b", fontSize: "0.84rem" }}>
+                                            최근 7일간 영상 링크로 들어온 방문이 없습니다.
+                                        </div>
+                                    ) : (
+                                        analyticsSummary.videos.map((video) => (
+                                            <div key={video.videoId} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.75rem", padding: "12px 14px", borderRadius: "16px", background: "#f9f9fb", border: "1px solid rgba(0,0,0,0.05)" }}>
+                                                <a href={`https://www.youtube.com/watch?v=${video.videoId}`} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 800, color: "#1d1d1f", fontSize: "0.88rem" }}>
+                                                    {video.videoId}
+                                                </a>
+                                                <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                                                    <span style={{ fontSize: "0.72rem", color: "#1d1d1f", fontWeight: 700, background: "#fff", padding: "4px 8px", borderRadius: "999px" }}>
+                                                        방문 {video.sessions}
+                                                    </span>
+                                                    <span style={{ fontSize: "0.72rem", color: "#FE7502", fontWeight: 700, background: "rgba(254,117,2,0.08)", padding: "4px 8px", borderRadius: "999px" }}>
+                                                        예약 클릭 {video.kickoffClicks}
+                                                    </span>
+                                                    <span style={{ fontSize: "0.72rem", color: "#1d1d1f", fontWeight: 700, background: "#fff", padding: "4px 8px", borderRadius: "999px" }}>
+                                                        카톡 {video.kakaoClicks}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        ))
+                                    )}
+                                </div>
+                            </section>
+
                             <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.1fr) minmax(320px, 0.9fr)", gap: "1.5rem" }}>
                                 <section style={{ background: "#fff", borderRadius: "24px", padding: "1.5rem", border: "1px solid rgba(0,0,0,0.05)", boxShadow: "0 4px 20px rgba(0,0,0,0.02)" }}>
                                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "1rem", flexWrap: "wrap", marginBottom: "1rem" }}>

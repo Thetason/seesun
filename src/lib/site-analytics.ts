@@ -9,7 +9,18 @@ export const ANALYTICS_EVENT_TYPES = {
     kickoffClick: "kickoff_click",
     // Once per browser session; label = traffic channel the visitor arrived from.
     sessionStart: "session_start",
+    // Once per session when the visit came from a /go/<videoId> link; label = YouTube video ID.
+    videoLanding: "video_landing",
 } as const;
+
+const YOUTUBE_VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
+
+export function videoIdFromSearch(search: string) {
+    const params = new URLSearchParams(search);
+    if (params.get("utm_source")?.trim().toLowerCase() !== "youtube") return null;
+    const campaign = params.get("utm_campaign")?.trim() ?? "";
+    return YOUTUBE_VIDEO_ID.test(campaign) ? campaign : null;
+}
 
 export const TRAFFIC_CHANNEL_LABELS: Record<string, string> = {
     google: "구글 검색",
@@ -148,6 +159,12 @@ export type SiteAnalyticsSummary = {
     kickoffSources: Array<{
         source: string;
         clicks: number;
+    }>;
+    videos: Array<{
+        videoId: string;
+        sessions: number;
+        kickoffClicks: number;
+        kakaoClicks: number;
     }>;
     topPages: Array<{
         path: string;
@@ -289,6 +306,29 @@ export function buildSiteAnalyticsSummary(
         .sort((left, right) => right.clicks - left.clicks)
         .slice(0, 8);
 
+    const videoBySession = new Map<string, string>();
+    for (const event of events) {
+        if (event.eventType === ANALYTICS_EVENT_TYPES.videoLanding && event.sessionKey && event.label) {
+            videoBySession.set(event.sessionKey, event.label);
+        }
+    }
+
+    const videoStats = new Map<string, { sessions: number; kickoffClicks: number; kakaoClicks: number }>();
+    const bumpVideo = (sessionKey: string | null | undefined, field: "sessions" | "kickoffClicks" | "kakaoClicks") => {
+        const videoId = sessionKey ? videoBySession.get(sessionKey) : undefined;
+        if (!videoId) return;
+        const current = videoStats.get(videoId) || { sessions: 0, kickoffClicks: 0, kakaoClicks: 0 };
+        current[field] += 1;
+        videoStats.set(videoId, current);
+    };
+    for (const sessionKey of videoBySession.keys()) bumpVideo(sessionKey, "sessions");
+    for (const event of kickoffClicks) bumpVideo(event.sessionKey, "kickoffClicks");
+    for (const event of kakaoClicks) bumpVideo(event.sessionKey, "kakaoClicks");
+
+    const videos = Array.from(videoStats.entries())
+        .map(([videoId, stat]) => ({ videoId, ...stat }))
+        .sort((left, right) => right.sessions - left.sessions || right.kickoffClicks - left.kickoffClicks);
+
     const sessionChannels = Array.from(channelBySession.values());
 
     const todayPageViews = pageViews.filter((event) => getDateKeyKst(event.createdAt) === todayDateKey);
@@ -364,6 +404,7 @@ export function buildSiteAnalyticsSummary(
         },
         channels,
         kickoffSources,
+        videos,
         topPages,
         dailyBreakdown,
     };
