@@ -205,6 +205,7 @@ const SERVICE_REVIEW_AUTHORS: Record<string, readonly string[]> = {
   "/vocal-correction": ["박*연", "보컬꿈나무", "이*주"],
   "/adult-vocal-lesson": ["슈퍼스타", "이*우", "샘"],
   "/signature": ["최*온", "김*후", "보컬꿈나무"],
+  "/vocal-training": ["은*라", "슈퍼스타", "최*온"],
 };
 
 export function reviewsForService(href: string): StudentReview[] {

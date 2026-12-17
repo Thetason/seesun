@@ -380,7 +380,7 @@ export default function HomeClient() {
 
             <div className={s.progFoot}>
               <p>1:1 레슨 회원은 창작 모임 ‘아티스트웨이 크루’(월 {won(crew.price)})에도 지원할 수 있어요.</p>
-              <p><Link href="/bundang-vocal-lesson">분당 보컬레슨 과정·비용 한눈에 보기</Link> · <Link href="/refund">해지·환불 기준 보기</Link></p>
+              <p><Link href="/vocal-training">보컬트레이닝에서 배우는 것</Link> · <Link href="/bundang-vocal-lesson">분당 보컬레슨 과정·비용 한눈에 보기</Link> · <Link href="/refund">해지·환불 기준 보기</Link></p>
             </div>
 
             <div className={s.help}>

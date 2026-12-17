@@ -25,6 +25,7 @@ const ROUTES: readonly Route[] = [
     changeFrequency: "monthly",
     priority: 0.9,
   },
+  { path: "/vocal-training", lastModified: "2026-12-17", changeFrequency: "monthly", priority: 0.9 },
   { path: "/signature", lastModified: "2026-10-29", changeFrequency: "monthly", priority: 0.9 },
   { path: "/spark", lastModified: "2026-10-29", changeFrequency: "monthly", priority: 0.8 },
   { path: "/diagnosis", lastModified: "2026-10-29", changeFrequency: "monthly", priority: 0.8 },

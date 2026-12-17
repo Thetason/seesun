@@ -11,7 +11,7 @@ import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 const PAGE_PATH = "/bundang-vocal-lesson";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const PAGE_TITLE = "분당 보컬레슨 — 성인 1:1 보컬 트레이닝, 비용과 과정";
+const PAGE_TITLE = "분당 보컬레슨·보컬트레이닝 — 성인 1:1, 비용과 과정";
 const PAGE_DESCRIPTION =
   "분당 보컬레슨 세타쓴의 시선뮤직. 유튜브 세타쓴 채널의 서영빈 원장이 성남시 분당구에서 성인 1:1 보컬레슨을 모두 직접 해요. 취미·축가·무대 준비, 깊은 발음으로 고음과 목 조임을 잡아요.";
 

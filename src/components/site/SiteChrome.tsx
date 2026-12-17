@@ -18,6 +18,7 @@ const NAV_LINKS = [
 
 // Internal links kept on every page for crawl paths.
 const FOOTER_LINKS = [
+  ["/vocal-training", "보컬트레이닝 · 보컬레슨 안내"],
   ["/bundang-vocal-lesson", "분당 보컬레슨 안내"],
   ["/adult-vocal-lesson", "성인 보컬레슨 · 취미 보컬"],
   ["/vocal-correction", "발성교정 · 목조임 훈련"],
