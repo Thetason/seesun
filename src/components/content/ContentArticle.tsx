@@ -123,7 +123,12 @@ export function ContentArticle({ doc }: { doc: ContentDoc }) {
           <h2 className={styles.sectionTitle}>감수 — 보컬트레이너 세타쓴(서영빈)</h2>
           <p className={styles.sectionBody}>
             세타쓴의 시선뮤직 원장 <strong>세타쓴(서영빈)</strong>이
-            감수합니다. 레슨에서 직접 소리를 듣고 확인한 내용을 담습니다.
+            감수합니다. 레슨에서 직접 소리를 듣고 확인한 내용을 담습니다. 원장의 1:1 수업은 성남시
+            분당구 스튜디오에서 진행하며,{" "}
+            <Link className={styles.inlineLink} href="/bundang-vocal-lesson">
+              분당 보컬레슨 과정과 비용
+            </Link>
+            은 따로 정리해 두었습니다.
           </p>
           <div className={styles.profileLinks}>
             <Link className={styles.profileLink} href="/coach">
