@@ -86,7 +86,7 @@
     { "slug": "batchim-light-singing", "category": "vocal-technique", "categoryLabel": "발성 기술", "title": "노래 받침 처리하는 법, 받침을 다 채우면 소리가 무거워지는 이유", "keyword": "노래 받침 처리", "searches": ["노래 받침 처리", "노래 받침 빼고 부르기", "노래 받침 발음"], "coachNotes": ["long-vowel-light-batchim"] },
     { "slug": "lung-capacity-for-singing", "category": "breathing", "categoryLabel": "호흡", "title": "노래 폐활량 운동, 호흡량을 늘리면 고음이 쉬워질까", "keyword": "노래 폐활량 운동", "searches": ["노래 폐활량", "노래 폐활량 운동", "호흡량 늘리는법 노래"], "coachNotes": ["pull-the-belly", "seventy-percent-volume"] },
     { "slug": "nervous-pitch-wavering", "category": "pitch-rhythm", "categoryLabel": "음정과 박자", "title": "긴장하면 음정이 흔들리는 이유, 떨림과 음 이탈 사이에서", "keyword": "긴장하면 음정 흔들림", "searches": ["노래 긴장하면 음정", "발표 노래 음정 떨림", "노래 떨려서 음 이탈"], "coachNotes": ["nerves-stiffen-the-body", "back-and-floor"] },
-    { "slug": "voice-rest-recovery-technique", "category": "voice-issues", "categoryLabel": "목소리 문제", "title": "목 치료 후 다시 노래할 때, 같은 문제가 재발하지 않으려면", "keyword": "성대 치료 후 노래", "searches": ["성대결절 노래 다시", "목 치료 후 발성", "성대 재발 안하는 법"], "coachNotes": ["natural-closure", "pull-the-belly"] },
+    { "slug": "vocal-overuse-habit", "category": "voice-issues", "categoryLabel": "목소리 문제", "title": "목을 혹사하는 발성 습관, 성대에 무리를 주지 않고 노래하는 법", "keyword": "목 혹사하는 발성 습관", "searches": ["노래 목 혹사", "성대 무리가는 습관", "목에 안좋은 발성 습관"], "coachNotes": ["natural-closure", "pull-the-belly"] },
     { "slug": "rushing-tempo-singing", "category": "pitch-rhythm", "categoryLabel": "음정과 박자", "title": "노래 부르면 박자가 빨라지는 이유, 서두르게 되는 습관 고치기", "keyword": "노래 박자 빨라짐", "searches": [], "coachNotes": ["nerves-stiffen-the-body", "lip-sync-warm-breath"] }
   ],
   "parked": [
