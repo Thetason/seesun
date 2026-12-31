@@ -8,6 +8,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
+import { loadPhrases, phraseKey } from "./search-suggestions.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCES = [
@@ -40,6 +41,15 @@ const DUPLICATE_MIN_CHARS = 25;
 const ALLOWED_TEXT = /^[\s가-힣ㄱ-ㅎㅏ-ㅣa-zA-Z0-9.,!?;:'"()[\]{}<>/\\|~`@#$%^&*_+=\-—–·…“”‘’→←↑↓°%·、。]*$/;
 
 const MEDICAL_ABSOLUTES = ["치료해", "완치", "치료됩니다", "낫습니다"];
+
+// Backlog topics the routine has not written yet. Each needs this many real
+// autocomplete phrases; below LOW_BACKLOG the routine refills (BACKLOG_GUIDE.md).
+const MIN_TOPIC_SEARCHES = 2;
+const LOW_BACKLOG = 6;
+// Words a topic title may not carry: the studio is not a registered 학원, health
+// topics that ask "do I need a doctor" were left unindexed, and 벨칸토 belongs to
+// the sister site.
+const BANNED_TOPIC_WORDS = ["학원", "병원", "진료", "치료", "벨칸토"];
 
 // Boilerplate the template already provides; repeating it in every body is filler.
 const BOILERPLATE = [
@@ -276,6 +286,43 @@ function checkCrossDuplicates(docs, errors) {
   }
 }
 
+// The backlog feeds a routine that writes and merges unseen. On 2026-12-22 the
+// routine refilled it with 20 topics that had no search phrase behind them, so an
+// unwritten topic is now held to a gate like an article is.
+function validateBacklog(docs, sources, errors, warnings) {
+  const backlog = JSON.parse(readFileSync(resolve(ROOT, "src/lib/content/backlog.json"), "utf8"));
+  const phrases = new Set(Object.keys(loadPhrases().phrases).map(phraseKey));
+  const written = new Map(docs.map((d) => [d.slug, d]));
+  const labels = new Map(docs.map((d) => [d.category, d.categoryLabel]));
+  const titles = new Set(docs.map((d) => d.title));
+  const all = [...backlog.guides, ...backlog.parked];
+  const pending = backlog.guides.filter((t) => !written.has(t.slug));
+
+  for (const topic of pending) {
+    const fail = (m) => errors.push(`backlog ${topic.slug}: ${m}`);
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(topic.slug ?? "")) fail("slug는 영문 소문자·숫자·하이픈만 씁니다");
+    if (all.filter((t) => t.slug === topic.slug).length > 1) fail("같은 slug가 백로그에 또 있습니다");
+    if (!labels.has(topic.category)) fail(`분류 "${topic.category}"는 기존 글에 없는 분류입니다`);
+    else if (labels.get(topic.category) !== topic.categoryLabel) fail(`categoryLabel은 "${labels.get(topic.category)}"여야 합니다`);
+    if (!topic.title || titles.has(topic.title)) fail("제목이 없거나 이미 있는 글과 같습니다");
+    for (const word of BANNED_TOPIC_WORDS) if ((topic.title ?? "").includes(word)) fail(`제목에 "${word}"를 쓸 수 없습니다`);
+    if (!topic.keyword) fail("keyword가 없습니다");
+    if (!topic.coachNotes?.length) fail("coachNotes가 없습니다 (원장이 가르친 내용이 있는 주제만 씁니다)");
+    for (const id of topic.coachNotes ?? []) if (!sources.coachNotes.has(id)) fail(`coach-notes.ts에 없는 id: ${id}`);
+
+    const searches = topic.searches ?? [];
+    if (searches.length < MIN_TOPIC_SEARCHES) fail(`searches가 ${searches.length}개입니다 (실제 검색어 ${MIN_TOPIC_SEARCHES}개 이상)`);
+    for (const phrase of searches) {
+      if (!phrases.has(phraseKey(phrase))) fail(`search-suggestions.json에 없는 검색어: "${phrase}" (지어낸 검색어는 쓸 수 없습니다)`);
+      const owner = all.find((t) => t !== topic && (t.searches ?? []).some((p) => phraseKey(p) === phraseKey(phrase)));
+      if (owner) fail(`검색어 "${phrase}"는 이미 ${owner.slug}의 것입니다 (같은 검색 의도)`);
+    }
+  }
+
+  console.log(`backlog.json: 아직 안 쓴 주제 ${pending.length}개`);
+  if (pending.length <= LOW_BACKLOG) warnings.push(`백로그에 남은 주제가 ${pending.length}개입니다. BACKLOG_GUIDE.md대로 보충하세요.`);
+}
+
 const errors = [];
 const warnings = [];
 const sources = await loadSources();
@@ -303,6 +350,7 @@ for (const [kind, file, exportName] of SOURCES) {
     validate(doc, slugs, sources, errors, warnings);
   }
   checkCrossDuplicates(docs, errors);
+  if (kind === "guide") validateBacklog(docs, sources, errors, warnings);
 
   console.log(`${file}: ${docs.length}편 검사`);
 }

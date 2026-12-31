@@ -1,0 +1,63 @@
+name: SEO supply
+
+# Keeps the writing routine fed and watched from outside it. The backlog ran dry on
+# 2026-12-29 and the routine idled for three days: nothing refilled the topic list,
+# and nothing outside the routine noticed that publishing had stopped.
+on:
+  schedule:
+    # 18:30 KST daily, after the day's three routine runs (07, 11, 15 KST).
+    - cron: "30 9 * * *"
+    # Monday 05:00 KST: refresh the search phrases before the week's first run.
+    - cron: "0 20 * * 0"
+  workflow_dispatch:
+    inputs:
+      collect:
+        description: "검색어를 지금 새로 모읍니다"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  supply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # Weekly only: autocomplete shifts slowly, and each commit rebuilds the site.
+      - name: Refresh search phrases
+        if: github.event.inputs.collect == 'true' || github.event.schedule == '0 20 * * 0'
+        continue-on-error: true
+        run: |
+          node scripts/search-suggestions.mjs collect
+          if ! git diff --quiet -- src/lib/content/search-suggestions.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/lib/content/search-suggestions.json
+            git commit -m "chore(seo): refresh autocomplete phrases for the backlog"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - name: Is publishing alive?
+        id: check
+        shell: bash
+        run: node scripts/seo-supply-check.mjs 2>&1 | tee check.txt
+
+      - name: Open an issue when it is not
+        if: failure() && steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          OPEN=$(gh issue list --state open --search "in:title SEO 발행 멈춤" --json number --jq 'length')
+          if [ "$OPEN" = "0" ]; then
+            gh issue create --title "SEO 발행 멈춤" --body "$(cat check.txt)
+
+          src/lib/content/BACKLOG_GUIDE.md 절차로 백로그를 보충하거나, 루틴 실행 기록을 확인하세요."
+          fi

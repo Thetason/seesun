@@ -13,7 +13,10 @@
     "postinstall": "prisma generate",
     "verify": "npm run lint && npm run build",
     "validate:content": "node scripts/validate-content.mjs",
-    "seo:ping": "node scripts/ping-indexnow.mjs"
+    "seo:ping": "node scripts/ping-indexnow.mjs",
+    "seo:collect": "node scripts/search-suggestions.mjs collect",
+    "seo:candidates": "node scripts/search-suggestions.mjs candidates",
+    "seo:check": "node scripts/seo-supply-check.mjs"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.0.0",
