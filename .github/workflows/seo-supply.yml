@@ -61,3 +61,13 @@ jobs:
 
           src/lib/content/BACKLOG_GUIDE.md 절차로 백로그를 보충하거나, 루틴 실행 기록을 확인하세요."
           fi
+
+      # An issue left open would swallow the alert for the next stall.
+      - name: Close the issue once publishing is back
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in $(gh issue list --state open --search "in:title SEO 발행 멈춤" --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "$(cat check.txt)"
+          done
